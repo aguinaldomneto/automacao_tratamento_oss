@@ -1,0 +1,20 @@
+-- Modelo da consulta. Copie para query_ordens.sql (que nao vai para o git) e ajuste:
+--   <SCHEMA>              schema do OSM no seu banco
+--   <NOME DA TAREFA n>    trechos da descricao das tarefas que devem ser tratadas
+--   <TEXTO A IGNORAR>     tarefas a excluir
+-- A ULTIMA coluna do SELECT precisa ser order_seq_id||','||hist_seq_id: o run_once.sh le so ela.
+SELECT DISTINCT H.REFERENCE_NUMBER, F.DATE_POS_STARTED,H.ORDER_SEQ_ID, T.TASK_DESCRIPTION, F.USERNAME, S.STATE_DESCRIPTION, OT.ORDER_TYPE_DESCRIPTION,
+A.process_status_mnemonic, F.HIST_SEQ_ID, H.ORDER_SEQ_ID||','||F.HIST_SEQ_ID
+FROM <SCHEMA>.OM_ORDER_HEADER H, <SCHEMA>.OM_ORDER_TYPE OT, <SCHEMA>.OM_ORDER_FLOW F,
+   <SCHEMA>.OM_TASK T, <SCHEMA>.OM_PROCESS P, <SCHEMA>.OM_STATE S, <SCHEMA>.om_process_status A
+WHERE H.ORDER_TYPE_ID = OT.ORDER_TYPE_ID
+AND UPPER(T.TASK_DESCRIPTION) not LIKE '%<TEXTO A IGNORAR>%'
+AND T.TASK_TYPE IN ('A','M')
+AND F.ORDER_SEQ_ID = H.ORDER_SEQ_ID
+AND T.TASK_ID = F.TASK_ID
+AND T.TASK_TYPE = F.TASK_TYPE
+AND H.PROCESS_ID = P.PROCESS_ID
+and H.process_status_id = A.process_status_id
+AND F.STATE_ID = S.STATE_ID
+and (T.TASK_DESCRIPTION like '%<NOME DA TAREFA 1>%' or T.TASK_DESCRIPTION like '%<NOME DA TAREFA 2>%')
+ORDER BY T.TASK_DESCRIPTION;
