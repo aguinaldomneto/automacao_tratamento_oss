@@ -1,0 +1,16 @@
+.env
+log.txt
+run_once.log
+ordens_pendentes.txt
+.lock*
+query_ordens.sql
+*.class
+*.jar
+*.log
+*.bak
+*.properties
+.env.*
+!.env.example
+db_conn.txt
+oracle.profile
+nohup.out
