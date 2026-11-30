@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.sql text eol=lf
+*.example text eol=lf
+*.java text eol=lf
